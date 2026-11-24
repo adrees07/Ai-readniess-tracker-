@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Readiness Tracker</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- Website Header -->
+        <header class="page-header">
+
+            <div class="brand-heading">
+                <img
+                    src="static/images/logo.jpg"
+                    alt="AI Readiness Tracker logo"
+                    class="site-logo"
+                >
+
+                <h1>AI Readiness Tracker</h1>
+            </div>
+
+            <p class="intro">
+                Discover your placement readiness, evaluate your skills,
+                and build a smarter preparation plan for your career.
+            </p>
+
+            <p class="header-tagline">
+                Assess. Improve. Get Placement Ready.
+            </p>
+
+        </header>
+
+        <!-- Student Information -->
+        <section class="student-form">
+
+            <label for="studentName">Student Name</label>
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Enter your name"
+            >
+
+            <label for="programming">Programming Skill (1-10)</label>
+            <input
+                type="number"
+                id="programming"
+                min="1"
+                max="10"
+                step="1"
+            >
+
+            <label for="communication">Communication Skill (1-10)</label>
+            <input
+                type="number"
+                id="communication"
+                min="1"
+                max="10"
+                step="1"
+            >
+
+            <label for="problemSolving">Problem-Solving Skill (1-10)</label>
+            <input
+                type="number"
+                id="problemSolving"
+                min="1"
+                max="10"
+                step="1"
+            >
+
+            <label for="technicalKnowledge">
+                Technical Knowledge (1-10)
+            </label>
+            <input
+                type="number"
+                id="technicalKnowledge"
+                min="1"
+                max="10"
+                step="1"
+            >
+
+            <div class="buttons">
+                <button id="analyzeButton" type="button">
+                    Analyze My Readiness
+                </button>
+
+                <button id="resetButton" type="button">
+                    Reset
+                </button>
+            </div>
+
+            <p id="errorMessage" role="alert"></p>
+
+        </section>
+
+        <!-- Placement Analysis Results -->
+        <section id="resultCard">
+
+            <h2>Placement Analysis Result</h2>
+
+            <p id="welcomeMessage"></p>
+
+            <h3>
+                Overall Score:
+                <span id="scoreDisplay">0/100</span>
+            </h3>
+
+            <p>
+                Total Points:
+                <span id="totalPointsDisplay">0/40</span>
+            </p>
+
+            <div class="progressBar">
+                <div id="progressFill"></div>
+            </div>
+
+            <h3>Individual Skill Analysis</h3>
+
+            <!-- Programming -->
+            <div class="skill">
+                <div class="skill-heading">
+                    <span>Programming</span>
+                    <span id="programmingValue">0/10</span>
+                    <p id="programmingTip" class="skill-tip"></p>
+                </div>
+
+                <p id="programmingStatus" class="skill-status"></p>
+
+                <div class="skill-bar">
+                    <div id="programmingFill" class="skill-fill"></div>
+                </div>
+            </div>
+
+            <!-- Communication -->
+            <div class="skill">
+                <div class="skill-heading">
+                    <span>Communication</span>
+                    <span id="communicationValue">0/10</span>
+                    <p id="communicationTip" class="skill-tip"></p>
+                </div>
+
+                <p id="communicationStatus" class="skill-status"></p>
+
+                <div class="skill-bar">
+                    <div id="communicationFill" class="skill-fill"></div>
+                </div>
+            </div>
+
+            <!-- Problem Solving -->
+            <div class="skill">
+                <div class="skill-heading">
+                    <span>Problem Solving</span>
+                    <span id="problemSolvingValue">0/10</span>
+                    <p id="problemSolvingTip" class="skill-tip"></p>
+                </div>
+
+                <p id="problemSolvingStatus" class="skill-status"></p>
+
+                <div class="skill-bar">
+                    <div id="problemSolvingFill" class="skill-fill"></div>
+                </div>
+            </div>
+
+            <!-- Technical Knowledge -->
+            <div class="skill">
+                <div class="skill-heading">
+                    <span>Technical Knowledge</span>
+                    <span id="technicalKnowledgeValue">0/10</span>
+                    <p id="technicalKnowledgeTip" class="skill-tip"></p>
+                </div>
+
+                <p id="technicalKnowledgeStatus" class="skill-status"></p>
+
+                <div class="skill-bar">
+                    <div
+                        id="technicalKnowledgeFill"
+                        class="skill-fill"
+                    ></div>
+                </div>
+            </div>
+
+            <!-- Readiness Feedback -->
+            <h3>
+                Readiness Level:
+                <span id="levelDisplay"></span>
+            </h3>
+
+            <p id="feedbackDisplay"></p>
+            <h3>Personalized Feedback</h3>
+            <p id="recommendationDisplay"></p>
+            <p id="strongestSkillDisplay"></p>
+            <p id="summaryDisplay"></p>
+
+        </section>
+
+        <!-- Student Assessment History -->
+    <section class="history-section">
+
+    <h2>Previous Assessment History</h2>
+
+    <p>View your previously saved placement assessments.</p>
+
+    <button type="button" id="viewHistoryButton">
+        View Assessment History
+    </button>
+
+    <div id="historyResults"></div>
+
+    </section>
+        <!-- Placement Preparation Checklist -->
+        <section class="checklist">
+
+            <h2>Placement Preparation Checklist</h2>
+
+            <p>Tick each task when you complete it.</p>
+
+            <label>
+                <input type="checkbox" class="placement-task">
+                Practise coding problems
+            </label>
+
+            <label>
+                <input type="checkbox" class="placement-task">
+                Prepare for technical interviews
+            </label>
+
+            <label>
+                <input type="checkbox" class="placement-task">
+                Practise communication and group discussions
+            </label>
+
+            <label>
+                <input type="checkbox" class="placement-task">
+                Revise core subjects
+            </label>
+
+            <p id="checklistProgress">
+                Tasks completed: 0/4 (0%)
+            </p>
+
+            <p id="checklistMessage" style="display: none;">
+                🎉 Congratulations! You have completed all placement
+                preparation tasks!
+            </p>
+
+            <button type="button" id="clearChecklistBtn">
+                Clear Checklist
+            </button>
+
+            <div class="checklist-progress-bar">
+                <div id="checklistProgressFill"></div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="static/js/main.js"></script>
+
+</body>
+</html>
