@@ -24,29 +24,92 @@ ollama_client = ollama.Client(host="http://127.0.0.1:11434")
 print("Ollama local model configured:", model)
 
 
-# Generate personalized AI feedback
+
+# Built-in personalized recommendation engine
+def generate_fallback_feedback(scores):
+
+    skills = [
+        "Programming",
+        "Communication",
+        "Problem Solving",
+        "Technical Knowledge"
+    ]
+
+    recommendations = [
+        "Practice Python and coding exercises for 45 minutes daily.",
+        "Practice spoken English and mock interviews daily.",
+        "Solve at least three logical and problem-solving questions daily.",
+        "Revise core technical subjects and build practical projects."
+    ]
+
+    percentage = (sum(scores) / 40) * 100
+
+    feedback = [
+        f"Overall Placement Readiness: {percentage:.1f}%",
+        "",
+        "Personalized Skill Assessment:"
+    ]
+
+    for i in range(4):
+
+        if scores[i] >= 8:
+            feedback.append(
+                f"{skills[i]}: Strong. Maintain your performance."
+            )
+
+        elif scores[i] >= 6:
+            feedback.append(
+                f"{skills[i]}: Good, but needs more practice."
+            )
+
+        else:
+            feedback.append(
+                f"{skills[i]}: Needs significant improvement."
+            )
+
+    feedback.append("")
+    feedback.append("Top Recommendations:")
+
+    priority = sorted(range(4), key=lambda i: scores[i])
+
+    for number, i in enumerate(priority[:3], start=1):
+        feedback.append(
+            f"{number}. {recommendations[i]}"
+        )
+
+    feedback.append("")
+    feedback.append(
+        "Stay consistent, practice regularly, and believe in your progress!"
+    )
+
+    feedback.append("")
+    feedback.append("Source: Built-in recommendation engine")
+
+    return "\n".join(feedback)
+
+
+# Hybrid AI feedback system
 def generate_ai_feedback(scores):
 
-    if ollama_client is None:
-        return "Ollama model is missing. Please check your .env file."
+    # Use built-in recommendations on Render
+    if os.getenv("RENDER") == "true":
+        return generate_fallback_feedback(scores)
 
     prompt = f"""
     You are an expert student placement advisor.
 
-    Analyze these four student skill scores out of 10:
+    Analyze these skill scores out of 10:
 
-    Programming: {scores[0]}/10
-    Communication: {scores[1]}/10
-    Problem Solving: {scores[2]}/10
-    Technical Knowledge: {scores[3]}/10
+    Programming: {scores[0]}
+    Communication: {scores[1]}
+    Problem Solving: {scores[2]}
+    Technical Knowledge: {scores[3]}
 
-    Provide:
-    1. A short assessment of the student's strengths.
-    2. The most important skills to improve.
-    3. Three practical recommendations.
-    4. A motivating final message.
+    Provide strengths, areas for improvement,
+    three practical recommendations,
+    and a motivating final message.
 
-    Keep the feedback personalized, clear, and easy to understand.
+    Keep the feedback personalized and clear.
     """
 
     try:
@@ -59,7 +122,9 @@ def generate_ai_feedback(scores):
 
     except Exception as error:
         print("OLLAMA ERROR:", repr(error))
-        return "AI feedback is temporarily unavailable. Please try again later."
+
+        return generate_fallback_feedback(scores)
+
 
 
 # Save student assessment to SQLite database
