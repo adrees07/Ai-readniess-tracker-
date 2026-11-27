@@ -5,9 +5,12 @@ from dotenv import load_dotenv
 import ollama
 import sqlite3
 import os
+from database import create_database 
 
 # Load API key from .env file
 load_dotenv()
+
+create_database()  # Initialize the database
 
 app = Flask(__name__)
 CORS(app)

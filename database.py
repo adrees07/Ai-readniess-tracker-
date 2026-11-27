@@ -1,9 +1,15 @@
 
 import sqlite3
+import os
+
+DB_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "students.db"
+)
 
 
 def create_database():
-    connection = sqlite3.connect("students.db")
+    connection = sqlite3.connect(DB_PATH, timeout=30)
     cursor = connection.cursor()
 
     cursor.execute("""
