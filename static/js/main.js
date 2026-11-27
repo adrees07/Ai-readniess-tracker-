@@ -170,35 +170,52 @@ document.addEventListener("DOMContentLoaded", function () {
         scoreDisplay.textContent = percentage + "/100";
         totalPointsDisplay.textContent = total + "/40";
 
-        // Load AI feedback separately
-    async function loadAIFeedback() {
+        
+// Load AI feedback separately
+async function loadAIFeedback() {
     try {
-        const response = await fetch("http://127.0.0.1:5000/ai-feedback", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                programming: skills[0],
-                communication: skills[1],
-                problemSolving: skills[2],
-                technicalKnowledge: skills[3]
-            })
-        });
+        feedbackDisplay.textContent =
+            "Generating personalized recommendations...";
+
+        const response = await fetch(
+            "https://ai-readniess-tracker.onrender.com/ai-feedback",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    programming: Number(skills[0]),
+                    communication: Number(skills[1]),
+                    problemSolving: Number(skills[2]),
+                    technicalKnowledge: Number(skills[3])
+                })
+            }
+        );
 
         if (!response.ok) {
-            throw new Error("AI feedback request failed");
+            throw new Error("Server error: " + response.status);
         }
 
         const data = await response.json();
+
+        if (!data.aiFeedback) {
+            throw new Error("No feedback received");
+        }
+
+        feedbackDisplay.style.whiteSpace = "pre-wrap";
         feedbackDisplay.textContent = data.aiFeedback;
 
     } catch (error) {
         console.error("AI Feedback Error:", error);
-    }
-    }
 
-    loadAIFeedback();
+        feedbackDisplay.textContent =
+            "Could not load recommendations: " + error.message;
+    }
+}
+
+loadAIFeedback();
+
 
         welcomeMessage.textContent =
             "Welcome, " + studentName + "! Here is your placement readiness report.";
